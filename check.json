@@ -1,0 +1,36 @@
+{
+  "command": [
+    "dotnet",
+    "bin/Debug/net8.0/App.dll"
+  ],
+  "expected": {
+    "publish_at": "2026-11-27T10:00:00-05:00",
+    "lead_minutes": 1560,
+    "agenda": [
+      {
+        "name": "First proof",
+        "owner": "Designer",
+        "minutes_before": 1560,
+        "due_at": "2026-11-26T08:00:00-05:00"
+      },
+      {
+        "name": "Copy freeze",
+        "owner": "Editor",
+        "minutes_before": 180,
+        "due_at": "2026-11-27T07:00:00-05:00"
+      },
+      {
+        "name": "Test send",
+        "owner": "Producer",
+        "minutes_before": 45,
+        "due_at": "2026-11-27T09:15:00-05:00"
+      },
+      {
+        "name": "Confirm publish",
+        "owner": "Producer",
+        "minutes_before": 0,
+        "due_at": "2026-11-27T10:00:00-05:00"
+      }
+    ]
+  }
+}

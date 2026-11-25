@@ -1,0 +1,25 @@
+{
+  "publish_at": "2026-11-27T10:00:00-05:00",
+  "milestones": [
+    {
+      "name": "Test send",
+      "owner": "Producer",
+      "minutes_before": 45
+    },
+    {
+      "name": "First proof",
+      "owner": "Designer",
+      "minutes_before": 1560
+    },
+    {
+      "name": "Copy freeze",
+      "owner": "Editor",
+      "minutes_before": 180
+    },
+    {
+      "name": "Confirm publish",
+      "owner": "Producer",
+      "minutes_before": 0
+    }
+  ]
+}
