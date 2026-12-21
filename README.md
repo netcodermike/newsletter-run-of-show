@@ -20,3 +20,9 @@ Supply an ISO 8601 publish time with its UTC offset, and a name, owner, and nonn
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `owner_load`
+
+Milestone counts by owner, using trimmed case-sensitive names.
+
+Each JSON object must use unique field names, including nested records.

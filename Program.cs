@@ -4,6 +4,7 @@ try
 {
     if (args.Length != 1) throw new ArgumentException("Pass one JSON input file");
     using var data = JsonDocument.Parse(File.ReadAllText(args[0]));
+    CheckFields(data.RootElement);
     Console.WriteLine(JsonSerializer.Serialize(Analyze(data.RootElement)));
     return 0;
 }
@@ -46,7 +47,25 @@ static object Analyze(JsonElement input)
     return new
     {
         publish_at = publish.ToString(fullFormat, culture),
+        owner_load = milestones.GroupBy(m => m.Owner).ToDictionary(g => g.Key, g => g.Count()),
         lead_minutes = agenda[0].minutes_before,
         agenda,
     };
+}
+
+static void CheckFields(JsonElement node)
+{
+    if (node.ValueKind == JsonValueKind.Array)
+    {
+        foreach (var item in node.EnumerateArray()) CheckFields(item);
+    }
+    else if (node.ValueKind == JsonValueKind.Object)
+    {
+        var keys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var field in node.EnumerateObject())
+        {
+            if (!keys.Add(field.Name)) throw new ArgumentException($"Duplicate field: {field.Name}");
+            CheckFields(field.Value);
+        }
+    }
 }
